@@ -1,11 +1,11 @@
 ***Linux Multi-User Role-Based Access Control (RBAC) Lab
 
 
-Project Overview
+-->Project Overview
 
 Implemented departmental Role-Based Access Control (RBAC) and Linux special directory permissions (SGID and Sticky Bit) on Ubuntu Server to enforce the Principle of Least Privilege and secure multi-user collaboration.
 
-Lab Environment
+-->Lab Environment
 
 • Operating System: Ubuntu Server 24.04 LTS
 
@@ -13,8 +13,7 @@ Lab Environment
 
 • Core Utilities: groupadd, useradd, chpasswd, chown, chmod, sudo
 
-Implementation Architecture
-
+-->Implementation Architecture
 
 1. Departmental User & Group Provisioning
 
@@ -36,7 +35,7 @@ Configured departmental directories (/company/dev_projects and /company/ops_logs
 
 • Sticky Bit (1): Protects shared workspace integrity by preventing team members from deleting or renaming files owned by other users in the same department.
 
-Validation & Security Testing
+-->Validation & Security Testing
 
 Executed functional access tests to verify policy enforcement:
 1. Authorized Collaboration: Verified alice (devs) can create files inside /company/dev_projects with automatic devs group inheritance.
