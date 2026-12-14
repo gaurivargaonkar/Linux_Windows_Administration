@@ -37,5 +37,6 @@ Executed functional access tests to verify policy enforcement:
 
 Proof of Work
 
-• [Users_and_Permissions](./screenshots/01_users_and_permissions.png) — User/group mappings and rwxrws--T directory permissions.
-• [Access denial and Sticky Bit](./screenshots/02_rbac_sticky_bit_verification.png) — Access denial and Sticky Bit enforcement tests.
+• [Users_and_Permissions](./linux_RBAC/screenshots/01_users_and_permissions.png) — User/group mappings and rwxrws--T directory permissions.
+
+• [Access denial and Sticky Bit](./linux_RBAC/screenshots/02_rbac_sticky_bit_verification.png) — Access denial and Sticky Bit enforcement tests.
