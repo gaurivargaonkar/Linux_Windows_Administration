@@ -18,21 +18,28 @@ Implementation Architecture
 
 Created isolated departmental groups and mapped dedicated user accounts with Bash login shells:
 • devs group: alice, dave
+
 • ops group: bob
+
 • auditors group: charlie
 
 2. Shared Directory Security (chmod 3770)
 
 Configured departmental directories (/company/dev_projects and /company/ops_logs) owned by root:<department> with octal mode 3770 (rwxrws--T):
+
 • Owner & Group (770): Full read, write, and execute permissions (rwx) for root and assigned department members; zero access (---) for unauthorized users.
+
 • SGID Bit (2): Enforces group inheritance so any new file created inside /company/dev_projects automatically belongs to the devs group rather than the creator's private primary group.
+
 • Sticky Bit (1): Protects shared workspace integrity by preventing team members from deleting or renaming files owned by other users in the same department.
 
 Validation & Security Testing
 
 Executed functional access tests to verify policy enforcement:
 1. Authorized Collaboration: Verified alice (devs) can create files inside /company/dev_projects with automatic devs group inheritance.
+
 2. Cross-Department Isolation: Verified alice receives Permission denied when attempting to list /company/ops_logs.
+
 3. Sticky Bit Deletion Protection: Verified dave (devs) receives Operation not permitted when attempting to delete alice's file (app.py) inside /company/dev_projects.
 
 Proof of Work
