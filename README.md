@@ -8,7 +8,9 @@ Implemented departmental Role-Based Access Control (RBAC) and Linux special dire
 Lab Environment
 
 • Operating System: Ubuntu Server 24.04 LTS
+
 • Virtualization: VMware Workstation
+
 • Core Utilities: groupadd, useradd, chpasswd, chown, chmod, sudo
 
 Implementation Architecture
@@ -17,6 +19,7 @@ Implementation Architecture
 1. Departmental User & Group Provisioning
 
 Created isolated departmental groups and mapped dedicated user accounts with Bash login shells:
+
 • devs group: alice, dave
 
 • ops group: bob
