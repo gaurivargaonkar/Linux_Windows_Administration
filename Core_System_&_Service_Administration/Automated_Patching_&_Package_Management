@@ -1,0 +1,15 @@
+# 1. Refresh local package index from Ubuntu repositories
+sudo apt update
+
+# 2. Check which installed packages have updates available
+apt list --upgradable
+
+# 3. Install all available updates non-interactively (-y)
+sudo apt upgrade -y
+
+# 4. Remove obsolete dependencies and clear cached package files
+sudo apt autoremove -y && sudo apt clean
+
+# 5. Install and enable automatic daily security updates
+sudo apt install unattended-upgrades -y
+sudo dpkg-reconfigure -plow unattended-upgrades
