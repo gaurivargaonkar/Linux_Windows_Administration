@@ -13,3 +13,18 @@ sudo apt autoremove -y && sudo apt clean
 # 5. Install and enable automatic daily security updates
 sudo apt install unattended-upgrades -y
 sudo dpkg-reconfigure -plow unattended-upgrades
+
+
+# 1. Stop the main service
+sudo systemctl stop unattended-upgrades
+
+# 2. Stop the scheduled background timers
+sudo systemctl stop apt-daily.timer apt-daily-upgrade.timer
+
+# 1. Disable both the service and timers from starting at boot
+sudo systemctl disable --now unattended-upgrades
+sudo systemctl disable --now apt-daily.timer apt-daily-upgrade.timer
+
+# 2. Verify that it is stopped (look for 'inactive (dead)')
+sudo systemctl status unattended-upgrades
+
